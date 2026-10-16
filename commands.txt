@@ -1,0 +1,11 @@
+
+1. встановлення бібліотек mypy, pyright
+pip install mypy
+pip install pyright
+
+2. Збереження залежностей (встановлених бібліотек) в файлі requirement.txt
+pip freeze > requirement.txt
+
+3. Встановлення залежностей (бібліотек) з файлу requirement.txt
+pip install -r requirement.txt
+
