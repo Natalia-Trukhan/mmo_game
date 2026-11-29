@@ -4,6 +4,7 @@ from typing import override, Final
 from core.structure.specialities.mage import Mage
 
 
+# Spellcaster subclass refunding part of spent mana on attack and meditating for mana and HP
 class Wizard(Mage):
     __UPDATE_MANA_COEF: Final[float] = 0.50
     __MEDITATION_MANA_REGEN: Final[int] = 150
@@ -11,13 +12,18 @@ class Wizard(Mage):
 
     __UPDATE_HEALTH: Final[float] = 0.50
     __FIX_UPDATE_HEALTH: Final[int] = 100
+
+    # Initialize wizard attributes
     @override
     def __init__(self, name: str, hp: int, max_attack: int, speed: int, mana: int) -> None:
         super().__init__(name, hp, max_attack, speed, mana)
+
+    # Format wizard status string
     @override
     def __str__(self) -> str:
         return f"Wizard: {super().__str__()}."
 
+    # Refund a fraction of mana spent during the attack
     @override
     def make_attack(self) -> float:
         mana_before_attack = self.mana
@@ -27,6 +33,7 @@ class Wizard(Mage):
 
         return damage
 
+    # Meditate to recover mana and HP when mana is depleted, spending HP if strong enough
     @override
     def ability(self) -> str:
         if self.mana <= 0:

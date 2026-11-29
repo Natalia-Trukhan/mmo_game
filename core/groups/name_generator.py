@@ -2,6 +2,7 @@ from random import choice
 
 from random import choice
 
+# Word pools used to compose random hero names
 first = [
     "Dark", "Shadow", "Iron", "Storm", "Frost", "Blood", "Silver", "Golden",
     "Crystal", "Spectral", "Ancient", "Doom", "Flame", "Thunder", "Void",
@@ -14,5 +15,7 @@ second = [
     "Runner", "Hunter", "Weaver", "Walker", "Breaker", "Seeker", "Warden", "Guard"
 ]
 
+
+# Combine one random prefix and one random suffix into a hero name
 def generate_name() -> str:
     return f"{choice(first)} {choice(second)}"
